@@ -1,0 +1,32 @@
+{
+  "translation": {
+    "greeting": "Welcome to my Portfolio",
+    "menu": [
+      "home",
+      "about",
+      "work",
+      "skills",
+      "contact"
+    ],
+    "firstSection": {
+      "greeting": "Hello, I am!",
+      "profileName": "Muazam Qayyum",
+      "titleOne": "ASPIRING SOFTWARE DEVELOPER",
+      "titleTwo": "BUILDING END-TO-END DIGITAL SOLUTIONS",
+      "profileImage": "/profile.png",
+      "contactProfileImage": "/profile.png",
+      "skillOneImage": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      "skillTwoImage": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg",
+      "skillThreeImage": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+      "linkedin": "https://www.linkedin.com/in/muazam-qayyum",
+      "gmail": "csmuazam@gmail.com",
+      "whatsApp": "+923197465730",
+      "cellNumber": "+923197465730",
+      "github": "https://github.com/muazamqayyum"
+    },
+    "secondSection": [],
+    "thirdSection": [],
+    "experiences": [],
+    "testimonials": []
+  }
+}

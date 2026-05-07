@@ -1,0 +1,128 @@
+{
+  "translation": {
+    "menu": ["بيت", "عن", "عمل", "مهارات", "شهادة", "اتصال"],
+
+    "firstSection": {
+      "greeting": "مرحبا أنا!",
+      "profileName": "معضم",
+      "titleOne": "مهندس برمجيات",
+      "titleTwo": "صياغة تجارب سلسة",
+      "profileImage": "https://res.cloudinary.com/moazam05/image/upload/v1713366569/portfolio/Salman%20Muazam-profileImage-1713366568944.png",
+      "skillOneImage": "https://res.cloudinary.com/moazam05/image/upload/v1713366570/portfolio/Salman%20Muazam-skillOneImage-1713366570201.png",
+      "skillTwoImage": "https://res.cloudinary.com/moazam05/image/upload/v1713366571/portfolio/Salman%20Muazam-skillTwoImage-1713366571007.png",
+      "skillThreeImage": "https://res.cloudinary.com/moazam05/image/upload/v1713366572/portfolio/Salman%20Muazam-skillThreeImage-1713366571839.png",
+      "linkedin": "https://www.linkedin.com/in/moazam05",
+      "gmail": "salman.muazam.webdev@gmail.com",
+      "whatsApp": "+923134866442",
+      "cellNumber": "+923134866442"
+    },
+
+    "secondSection": [
+      {
+        "title": "التصميم الإبداعي",
+        "description": "صياغة التصاميم الإبداعية التي تأسر وتلهم.",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705766133/portfolio/Salman%20Muazam-about01.png.png"
+      },
+      {
+        "title": "مطور الواجهة الأمامية",
+        "description": "تحويل الأفكار إلى تجارب تفاعلية.",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1706801377/about/Salman%20Muazam-%5Bobject%20Object%5D-1706801377267.png"
+      },
+      {
+        "title": "مطور الواجهة الخلفية",
+        "description": "بناء حلول خلفية قوية لتجارب سلسة.",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705839406/about/Salman%20Muazam-%5Bobject%20Object%5D.png"
+      },
+      {
+        "title": "ميرن ستاك",
+        "description": "تحويل المفاهيم إلى حقائق ديناميكية: حيث تتحول الأفكار إلى تجارب تفاعلية وآسرة.",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705833350/about/Salman%20Muazam-undefined.undefined.png"
+      }
+    ],
+
+    "thirdSection": [
+      {
+        "title": "التطبيق العقاري",
+        "description": "سواء كنت تتطلع إلى استكشاف العقارات المتاحة للإيجار أو البيع، أو كنت ترغب في إدارة قوائمك الخاصة، فإن تطبيقنا يوفر لك كل ما تحتاجه!",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705833883/work/Salman%20Muazam-Listing-View.png.png.png",
+        "link": "https://mern-real-estate-app-3kq7.onrender.com",
+        "github": "https://github.com/Moazam05/Real-Estate-App",
+        "tags": ["React JS", "Node JS", "Mern Stack", "All"]
+      },
+      {
+        "title": "تطبيق موعد الطبيب",
+        "description": "منصة شاملة مصممة لإدارة المستخدمين والأطباء والمواعيد بسهولة.",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705834228/work/Salman%20Muazam-Doctors.png.png",
+        "link": "https://mern-doctor-appointment-app.onrender.com",
+        "github": "https://github.com/Moazam05/doctor-appointment-app",
+        "tags": ["React JS", "Node JS", "Mern Stack", "All"]
+      },
+      {
+        "title": "تطبيق الدردشة",
+        "description": "تم تصميمه باستخدام مكدس MERN (MongoDB وExpress.js وReact وNode.js)، وللاتصال في الوقت الفعلي، استخدمنا Scoket.io.",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705834361/work/Salman%20Muazam-Chat.png.png",
+        "link": "https://mern-chat-app-g9i9.onrender.com",
+        "github": "https://github.com/Moazam05/mern-chat-socket-io-app",
+        "tags": ["React JS", "Node JS", "Mern Stack", "All"]
+      },
+      {
+        "title": "شاركني",
+        "description": "مشاركة خيالاتك",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705835018/work/Salman%20Muazam-share%20me.png.png",
+        "link": "https://share-me-thoughts.netlify.app/",
+        "github": "https://github.com/Moazam05/shareme",
+        "tags": ["React JS", "Node JS", "Mern Stack", "All"]
+      },
+      {
+        "title": "قاعدة الممارسة",
+        "description": "نظام إدارة حالات الإصابة الشخصية\nتوفر قاعدة الممارسة حلاً بسيطًا لإدارة حالات الإصابة الشخصية من خلال ضغطة زر واحدة.",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705835629/work/Salman%20Muazam-Salman%2520Muazam-Salman%252520Muazam-Practice%252520Base.png.png",
+        "link": "https://next-js-landingpage.vercel.app/",
+        "github": "https://github.com/Moazam05/next-js-landingpage",
+        "tags": ["Next JS", "All"]
+      },
+      {
+        "title": "من أي وقت مضى 10",
+        "description": "أعد ضبط وضعيتك باستخدام أحدث تقنيات الذكاء الاصطناعي، وقم بتحليل وضعيتك وإصلاحها باستخدام Re/Align.",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705835538/work/Salman%20Muazam-Ever10.png.png",
+        "link": "https://www.ever10.com/realign",
+        "github": "https://github.com/Moazam05/ever10",
+        "tags": ["Next JS", "All"]
+      }
+    ],
+
+    "experiences": [
+      {
+        "title": "React JS | Next JS Developer",
+        "company": "Rising Technologies",
+        "startDate": "2021-12-31T19:00:00.000Z",
+        "endDate": "2024-03-20T19:00:00.000Z",
+        "description": "Petoasisksa هو حل للتجارة الإلكترونية يعتمد على SaaS ومصمم خصيصًا للشركات ذات البائع الفردي.\n• يتضمن سوقًا شاملاً (موقع ويب) ونظام تخطيط موارد المؤسسات (لوحة إدارة).\n• NawahAI MultiVendor عبارة عن منصة للتجارة الإلكترونية تعتمد على SaaS ومصممة لبيئات متعددة البائعين.\n• يتميز بسوق مشابه لـ Daraz، بالإضافة إلى نظام تخطيط موارد المؤسسات المتكامل، مما يتيح إدارة سلسة للعديد من البائعين وعملياتهم الخاصة. \n• قاد تطوير وتصميم تخطيطات وواجهات استثنائية، مما أدى إلى تجارب مستخدم غير سلسة.\n• ساهمت بنجاح في تطبيق الويب Nexcare للعيادة الصحية وإدارة المرضى.\n• NexCare هو حل متكامل للممارسات الفردية والمتعددة التخصصات التي تعمل على تحسين تقديم الرعاية وتمكين الأطباء من التركيز على المريض.",
+        "isCurrent": true
+      },
+      {
+        "title": "React JS Developer",
+        "company": "AlfAin Technologies (PVT) Limited",
+        "startDate": "2020-07-07T19:00:00.000Z",
+        "endDate": "2021-12-02T19:00:00.000Z",
+        "description": "• كعضو في الفريق لتصميم واجهة المستخدم ودمج واجهات برمجة التطبيقات (APIs)، مما يؤدي إلى تطبيق سلس وفعال.\n• تقديم حل مبتكر لواجهة المستخدم/تجربة المستخدم تجاوز توقعات العميل وساهم في تحسين إمكانية وصول المستخدم وأدائه.\n• تعاون بشكل فعال ضمن فريق لتطوير وتعزيز منتج SaaS للرعاية الصحية.\n• تم تنفيذ برنامج جدولة المرضى المبسط الذي يتميز بعملية حجز موعد سهلة الاستخدام بنقرة واحدة.\n• رسائل تذكيرية آلية متكاملة عبر الرسائل النصية القصيرة والبريد الإلكتروني، مما يؤدي إلى تحسين معدلات حضور المواعيد والتواصل مع المرضى.\n• المساهمة في إنشاء جدول زمني قابل للتخصيص ونظام التوفر، لتلبية احتياجات الرعاية الصحية المتنوعة.",
+        "isCurrent": false
+      }
+    ],
+
+    "testimonials": [
+      {
+        "name": "Abdullah Muhammad Maud",
+        "company": "AlfAin Technologies (PVT) Limited",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705835961/testimonial/Salman%20Muazam-alfain.png.png",
+        "feedback": "عمل سلمان معظم كمطور للواجهة الأمامية في شركتنا، وأظهر خبرته في تطوير الواجهة الأمامية باستخدام React JS. طوال فترة عمله، أدار سلمان ببراعة مسؤوليات كبيرة بتفان وعمل شاق. ونحن نشيد بالتزامه ونأمل في استمرار نجاحه في تحقيق أهدافه المهنية والتفوق في جميع المشاريع المستقبلية."
+      },
+      {
+        "name": "Shahid Islam",
+        "company": "Rising Technologies",
+        "image": "https://res.cloudinary.com/moazam05/image/upload/v1705837647/testimonial/Salman%20Muazam-Rising%20Technologies.png.png",
+        "feedback": "يسعدني أن أعبر عن المساهمة المتميزة لسلمان معظم في تصميم وتنفيذ منصة NexCare. لقد ساهم تفاني سلمان الاستثنائي وكفاءته في تطبيق معايير وأساليب الرعاية الصحية بشكل كبير في نجاح مشروعنا."
+      }
+    ]
+  }
+}
