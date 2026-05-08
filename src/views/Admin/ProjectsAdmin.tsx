@@ -14,12 +14,16 @@ const ProjectsAdmin = () => {
   const [github, setGithub] = useState("");
   const [tags, setTags] = useState("");
   const [imageUrl, setImageUrl] = useState("");
+  const [order, setOrder] = useState<number | string>(0);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "projects"), (snapshot) => {
-      setProjects(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
+      const projData = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      const getOrder = (o: any) => (o === undefined || o === null || o === "" || o === 0) ? 9999 : Number(o);
+      projData.sort((a: any, b: any) => getOrder(a.order) - getOrder(b.order));
+      setProjects(projData);
     });
     return () => unsub();
   }, []);
@@ -32,6 +36,7 @@ const ProjectsAdmin = () => {
     setGithub("");
     setTags("");
     setImageUrl("");
+    setOrder(0);
   };
 
   const startEdit = (proj: any) => {
@@ -42,6 +47,7 @@ const ProjectsAdmin = () => {
     setGithub(proj.github || "");
     setTags(proj.tags?.join(", ") || "");
     setImageUrl(proj.image || "");
+    setOrder(proj.order || 0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -58,6 +64,7 @@ const ProjectsAdmin = () => {
         github,
         tags: tags.split(",").map(t => t.trim()),
         image: imageUrl,
+        order: Number(order) || 0,
         updatedAt: new Date()
       };
 
@@ -86,7 +93,7 @@ const ProjectsAdmin = () => {
     if (!thirdSection) return;
     setLoading(true);
     try {
-      await Promise.all(thirdSection.map((proj: any) => 
+      await Promise.all(thirdSection.map((proj: any, index: number) => 
         addDoc(collection(db, "projects"), {
           title: proj.title,
           description: proj.description,
@@ -94,6 +101,7 @@ const ProjectsAdmin = () => {
           github: proj.github || "",
           tags: proj.tags || [],
           image: proj.image,
+          order: index,
           createdAt: new Date()
         })
       ));
@@ -126,8 +134,11 @@ const ProjectsAdmin = () => {
             <Grid item xs={12} sm={6}>
               <TextField fullWidth label="GitHub Link (optional)" value={github} onChange={(e) => setGithub(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} />
             </Grid>
-            <Grid item xs={12}>
+            <Grid item xs={12} sm={9}>
               <TextField fullWidth label="Image URL (e.g. from PostImages or Imgur)" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} required />
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <TextField fullWidth type="number" label="Order" value={order} onChange={(e) => setOrder(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} required />
             </Grid>
             <Grid item xs={12} sx={{ display: "flex", gap: 2, flexDirection: { xs: "column", sm: "row" } }}>
               <Button type="submit" variant="contained" color="primary" disabled={loading} fullWidth={true}>
@@ -171,7 +182,7 @@ const ProjectsAdmin = () => {
               </IconButton>
               <img src={proj.image} alt={proj.title} style={{ width: "100%", height: 150, objectFit: "cover", borderRadius: 8 }} />
               <Typography variant="h6" sx={{ mt: 1 }}>{proj.title}</Typography>
-              <Typography variant="body2" color="#aaa" noWrap>{proj.description}</Typography>
+              <Typography variant="body2" color="#aaa">{proj.description}</Typography>
             </Paper>
           </Grid>
         ))}

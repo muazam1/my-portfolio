@@ -18,7 +18,10 @@ const Skills = () => {
   useEffect(() => {
     // Listen to Firebase Skills
     const unsubSkills = onSnapshot(collection(db, "skills"), (snapshot) => {
-      setSkills(snapshot.docs.map(doc => doc.data()));
+      const skillsData = snapshot.docs.map(doc => doc.data());
+      const getOrder = (o: any) => (o === undefined || o === null || o === "" || o === 0) ? 9999 : Number(o);
+      skillsData.sort((a: any, b: any) => getOrder(a.order) - getOrder(b.order));
+      setSkills(skillsData);
     }, (error) => {
       console.log("Firebase error:", error);
     });
@@ -38,6 +41,19 @@ const Skills = () => {
     };
   }, []);
 
+  const categoryMap = new Map<string, number>();
+  skills.forEach((s: any) => {
+    const cat = s.category || "General";
+    const order = (s.categoryOrder === undefined || s.categoryOrder === null || s.categoryOrder === "" || s.categoryOrder === 0) ? 9999 : Number(s.categoryOrder);
+    if (!categoryMap.has(cat) || order < categoryMap.get(cat)!) {
+      categoryMap.set(cat, order);
+    }
+  });
+
+  const sortedCategories = Array.from(categoryMap.entries())
+    .sort((a, b) => a[1] - b[1])
+    .map(entry => entry[0]);
+
   return (
     <div className="skills-section">
       <div className="section-header">
@@ -47,21 +63,28 @@ const Skills = () => {
       </div>
 
       <div className="app__skills-container">
-        <motion.div className="app__skills-list">
-          {skills.map((skill: any, index) => (
-            <motion.div
-              whileInView={{ opacity: [0, 1] }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="app__skills-item app__flex glass"
-              key={skill.name + index}
-            >
-              <div className="app__flex skill-icon-wrapper" style={{ backgroundColor: skill.bgColor }}>
-                <img src={skill.icon} alt={skill.name} />
-              </div>
-              <p className="p-text">{skill.name}</p>
-            </motion.div>
+        <div className="app__skills-categories-container">
+          {sortedCategories.map((category: any) => (
+            <div key={category} className="skill-category-wrapper">
+              <h3 className="skill-category-heading">{category}</h3>
+              <motion.div className="app__skills-list">
+                {skills.filter(s => (s.category || "General") === category).map((skill: any, index: number) => (
+                  <motion.div
+                    whileInView={{ opacity: [0, 1] }}
+                    transition={{ duration: 0.5, delay: index * 0.05 }}
+                    className="app__skills-item app__flex glass"
+                    key={skill.name + index}
+                  >
+                    <div className="app__flex skill-icon-wrapper" style={{ backgroundColor: skill.bgColor }}>
+                      <img src={skill.icon} alt={skill.name} />
+                    </div>
+                    <p className="p-text">{skill.name}</p>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         <div className="app__skills-exp">
           {experiences?.map((experience: any, index: number) => (

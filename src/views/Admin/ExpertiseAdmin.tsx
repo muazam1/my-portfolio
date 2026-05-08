@@ -11,12 +11,16 @@ const ExpertiseAdmin = () => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [imageUrl, setImageUrl] = useState("");
+  const [order, setOrder] = useState<number | string>(0);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "expertise"), (snapshot) => {
-      setExpertise(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
+      const expData = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      const getOrder = (o: any) => (o === undefined || o === null || o === "" || o === 0) ? 9999 : Number(o);
+      expData.sort((a: any, b: any) => getOrder(a.order) - getOrder(b.order));
+      setExpertise(expData);
     });
     return () => unsub();
   }, []);
@@ -26,6 +30,7 @@ const ExpertiseAdmin = () => {
     setTitle("");
     setDescription("");
     setImageUrl("");
+    setOrder(0);
   };
 
   const startEdit = (exp: any) => {
@@ -33,6 +38,7 @@ const ExpertiseAdmin = () => {
     setTitle(exp.title);
     setDescription(exp.description);
     setImageUrl(exp.image || "");
+    setOrder(exp.order || 0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -46,6 +52,7 @@ const ExpertiseAdmin = () => {
         title,
         description,
         image: imageUrl,
+        order: Number(order) || 0,
         updatedAt: new Date()
       };
 
@@ -74,11 +81,12 @@ const ExpertiseAdmin = () => {
     if (!secondSection) return;
     setLoading(true);
     try {
-      await Promise.all(secondSection.map((exp: any) => 
+      await Promise.all(secondSection.map((exp: any, index: number) => 
         addDoc(collection(db, "expertise"), {
           title: exp.title,
           description: exp.description,
           image: exp.image,
+          order: index,
           createdAt: new Date()
         })
       ));
@@ -102,8 +110,11 @@ const ExpertiseAdmin = () => {
             <Grid item xs={12}>
               <TextField fullWidth multiline rows={3} label="Description" value={description} onChange={(e) => setDescription(e.target.value)} sx={{ textarea: { color: "#fff" }, label: { color: "#aaa" } }} required />
             </Grid>
-            <Grid item xs={12}>
+            <Grid item xs={12} sm={9}>
               <TextField fullWidth label="Image URL (e.g. from PostImages or Imgur)" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} required />
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <TextField fullWidth type="number" label="Order" value={order} onChange={(e) => setOrder(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} required />
             </Grid>
             <Grid item xs={12} sx={{ display: "flex", gap: 2, flexDirection: { xs: "column", sm: "row" } }}>
               <Button type="submit" variant="contained" color="primary" disabled={loading} fullWidth={true}>

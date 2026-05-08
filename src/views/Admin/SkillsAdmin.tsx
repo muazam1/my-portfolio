@@ -10,12 +10,18 @@ const SkillsAdmin = () => {
   const [name, setName] = useState("");
   const [bgColor, setBgColor] = useState("rgba(255, 255, 255, 0.1)");
   const [imageUrl, setImageUrl] = useState("");
+  const [category, setCategory] = useState("");
+  const [categoryOrder, setCategoryOrder] = useState<number | string>(0);
+  const [order, setOrder] = useState<number | string>(0);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const unsub = onSnapshot(collection(db, "skills"), (snapshot) => {
-      setSkills(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
+      const skillsData = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      const getOrder = (o: any) => (o === undefined || o === null || o === "" || o === 0) ? 9999 : Number(o);
+      skillsData.sort((a: any, b: any) => getOrder(a.order) - getOrder(b.order));
+      setSkills(skillsData);
     });
     return () => unsub();
   }, []);
@@ -25,6 +31,9 @@ const SkillsAdmin = () => {
     setName("");
     setBgColor("rgba(255, 255, 255, 0.1)");
     setImageUrl("");
+    setCategory("");
+    setCategoryOrder(0);
+    setOrder(0);
   };
 
   const startEdit = (skill: any) => {
@@ -32,6 +41,9 @@ const SkillsAdmin = () => {
     setName(skill.name);
     setBgColor(skill.bgColor || "rgba(255, 255, 255, 0.1)");
     setImageUrl(skill.icon || "");
+    setCategory(skill.category || "");
+    setCategoryOrder(skill.categoryOrder || 0);
+    setOrder(skill.order || 0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -45,6 +57,9 @@ const SkillsAdmin = () => {
         name,
         bgColor,
         icon: imageUrl,
+        category,
+        categoryOrder: Number(categoryOrder) || 0,
+        order: Number(order) || 0,
         updatedAt: new Date()
       };
 
@@ -73,11 +88,14 @@ const SkillsAdmin = () => {
     if (!skillsData) return;
     setLoading(true);
     try {
-      await Promise.all(skillsData.map((skill: any) => 
+      await Promise.all(skillsData.map((skill: any, index: number) => 
         addDoc(collection(db, "skills"), {
           name: skill.name,
           bgColor: skill.bgColor,
           icon: skill.icon,
+          category: skill.category || "General",
+          categoryOrder: skill.categoryOrder || 0,
+          order: skill.order || index,
           createdAt: new Date()
         })
       ));
@@ -100,6 +118,15 @@ const SkillsAdmin = () => {
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField fullWidth label="Background Color (rgba)" value={bgColor} onChange={(e) => setBgColor(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} />
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <TextField fullWidth label="Category" value={category} onChange={(e) => setCategory(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} required />
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <TextField fullWidth type="number" label="Cat. Order" value={categoryOrder} onChange={(e) => setCategoryOrder(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} required />
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <TextField fullWidth type="number" label="Skill Order" value={order} onChange={(e) => setOrder(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} required />
             </Grid>
             <Grid item xs={12}>
               <TextField fullWidth label="Skill Icon URL (e.g. from PostImages or Imgur)" value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} sx={{ input: { color: "#fff" }, label: { color: "#aaa" } }} required />
@@ -148,6 +175,7 @@ const SkillsAdmin = () => {
                 <img src={skill.icon} alt={skill.name} style={{ width: "50%", height: "50%" }} />
               </Box>
               <Typography variant="body1">{skill.name}</Typography>
+              {skill.category && <Typography variant="caption" color="#aaa" display="block">{skill.category}</Typography>}
             </Paper>
           </Grid>
         ))}

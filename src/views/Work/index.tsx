@@ -19,6 +19,8 @@ const Work = () => {
     // Listen to Firebase
     const unsub = onSnapshot(collection(db, "projects"), (snapshot) => {
       const fireProjects = snapshot.docs.map(doc => doc.data());
+      const getOrder = (o: any) => (o === undefined || o === null || o === "" || o === 0) ? 9999 : Number(o);
+      fireProjects.sort((a: any, b: any) => getOrder(a.order) - getOrder(b.order));
       setProjects(fireProjects as any);
     }, (error) => {
       console.log("Firebase error:", error);

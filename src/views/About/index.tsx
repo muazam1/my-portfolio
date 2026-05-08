@@ -19,7 +19,10 @@ const About = () => {
   useEffect(() => {
     // Listen to Firebase
     const unsub = onSnapshot(collection(db, "expertise"), (snapshot) => {
-      setExpertise(snapshot.docs.map(doc => doc.data()));
+      const expData = snapshot.docs.map(doc => doc.data());
+      const getOrder = (o: any) => (o === undefined || o === null || o === "" || o === 0) ? 9999 : Number(o);
+      expData.sort((a: any, b: any) => getOrder(a.order) - getOrder(b.order));
+      setExpertise(expData);
     }, (error) => {
       console.log("Firebase error:", error);
     });

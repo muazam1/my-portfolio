@@ -23,13 +23,59 @@
   }
 }
 
-.app__skills-list {
+.app__skills-categories-container {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 100%;
+}
+
+.skill-category-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+
+  @media screen and (max-width: 900px) {
+    align-items: center;
+  }
+}
+
+.skill-category-heading {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 50%;
+    height: 3px;
+    background: var(--accent-color);
+    border-radius: 5px;
+
+    @media screen and (max-width: 900px) {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+.app__skills-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
   align-items: flex-start;
   gap: 1.5rem;
+  width: 100%;
 
   @media screen and (max-width: 900px) {
     justify-content: center;
@@ -37,12 +83,17 @@
 }
 
 .app__skills-item {
+  display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
   text-align: center;
   transition: all 0.3s ease-in-out;
   padding: 1.2rem;
   border-radius: 16px;
   width: 110px;
+  min-height: 145px;
+  max-height: 145px;
   cursor: pointer;
 
   .skill-icon-wrapper {
@@ -66,6 +117,14 @@
     font-size: 0.85rem;
     color: var(--text-secondary);
     transition: color 0.3s ease;
+    width: 100%;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+    margin-top: 0.5rem;
   }
 
   &:hover {
@@ -84,6 +143,8 @@
 
   @media screen and (min-width: 2000px) {
     width: 150px;
+    min-height: 190px;
+    max-height: 190px;
     .skill-icon-wrapper {
       width: 90px;
       height: 90px;
@@ -92,6 +153,8 @@
 
   @media screen and (max-width: 450px) {
     width: 90px;
+    min-height: 130px;
+    max-height: 130px;
   }
 }
 
