@@ -18,11 +18,17 @@
 
 .app__profiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
+  overflow: visible;
+
+  @media screen and (max-width: 450px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }
 
 .app__profile-item {
@@ -33,10 +39,15 @@
   align-items: flex-start;
   padding: 2rem;
   border-radius: 20px;
+
   background: var(--bg-card);
   border: 1px solid rgba(255, 255, 255, 0.05);
   transition: all 0.4s ease;
   overflow: hidden;
+
+  @media screen and (max-width: 450px) {
+    padding: 1.5rem;
+  }
 
   .card-image-wrapper {
     width: 100%;

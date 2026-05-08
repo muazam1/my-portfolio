@@ -19,7 +19,8 @@
 
   @media screen and (max-width: 900px) {
     flex-direction: column;
-    gap: 3rem;
+    gap: 2rem;
+    overflow: visible;
   }
 }
 
@@ -91,10 +92,14 @@
   transition: all 0.3s ease-in-out;
   padding: 1.2rem;
   border-radius: 16px;
-  width: 110px;
-  min-height: 145px;
-  max-height: 145px;
+  width: 120px;
+  min-height: 160px;
+  max-height: 160px;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 
   .skill-icon-wrapper {
     width: 60px;
@@ -113,18 +118,22 @@
   }
 
   p {
-    font-weight: 500;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.7rem;
+    color: var(--text-primary);
     transition: color 0.3s ease;
     width: 100%;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.2;
-    margin-top: 0.5rem;
+    line-height: 1;
+    margin-top: 0.8rem;
+    padding: 0 2px;
   }
 
   &:hover {
@@ -142,9 +151,9 @@
   }
 
   @media screen and (min-width: 2000px) {
-    width: 150px;
-    min-height: 190px;
-    max-height: 190px;
+    width: 160px;
+    min-height: 200px;
+    max-height: 200px;
     .skill-icon-wrapper {
       width: 90px;
       height: 90px;
@@ -152,9 +161,19 @@
   }
 
   @media screen and (max-width: 450px) {
-    width: 90px;
-    min-height: 130px;
-    max-height: 130px;
+    width: 95px;
+    min-height: 140px;
+    max-height: 140px;
+    padding: 0.8rem 0.5rem;
+
+    .skill-icon-wrapper {
+      width: 50px;
+      height: 50px;
+    }
+
+    p {
+      font-size: 0.65rem;
+    }
   }
 }
 
@@ -165,6 +184,7 @@
   justify-content: flex-start;
   align-items: flex-start;
   width: 100%;
+  overflow: visible;
 }
 
 .app__skills-exp-item {
@@ -178,6 +198,9 @@
 
   @media screen and (max-width: 600px) {
     flex-direction: column;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
   }
 
   &::before {
@@ -245,8 +268,9 @@
 }
 
 .app__skills-exp-work {
-  padding: 1.5rem;
+  padding: 1.2rem;
   margin-bottom: 1rem;
+  width: 100%;
   transition: all 0.3s ease;
 
   h4 {
